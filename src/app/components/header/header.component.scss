@@ -1,0 +1,153 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 70px;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  padding: 0 2rem;           /* enough horizontal padding */
+  box-sizing: border-box;    /* include padding in width */
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;  /* space between logo and nav */
+}
+
+mat-toolbar.toolbar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between; /* space between logo and nav */
+  align-items: center;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0;                  /* no extra padding inside toolbar */
+}
+
+.logo {
+  color: #00bcd4;
+  font-weight: bold;
+  font-size: 1.6rem;
+  white-space: nowrap;
+}
+
+nav {
+  display: flex;
+  gap: 1.2rem;                /* reasonable gap between buttons */
+  padding-right: 1rem;        /* prevent last item from touching edge */
+}
+
+nav button {
+  background: none;
+  border: none;
+  color: #ddd;                /* light color for visibility */
+  font-size: 1rem;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 5px;
+  transition: color 0.3s, border-color 0.3s;
+  white-space: nowrap;        /* prevent wrapping */
+}
+
+nav button:hover {
+  color: #00bcd4;
+}
+
+nav button.active {
+  color: #00bcd4;
+  border-bottom-color: #00bcd4;
+  font-weight: bold;
+  cursor: default;
+}
+
+
+
+/* Base styles already given (desktop-first) */
+
+/* Tablet: 768px to 1024px */
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 0 1.5rem;
+    height: 60px;
+  }
+  
+  .logo {
+    font-size: 1.4rem;
+  }
+  
+  nav {
+    gap: 1rem;
+    padding-right: 0.5rem;
+  }
+  
+  nav button {
+    font-size: 0.95rem;
+    padding-bottom: 4px;
+  }
+}
+
+@media (max-width: 767px) {
+  .navbar {
+    height: auto;          /* allow height to grow */
+    padding: 0.5rem 1rem;
+    flex-direction: column; /* stack logo + nav vertically */
+    align-items: flex-start;
+  }
+
+  .logo {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;      /* allow buttons to wrap if too wide */
+    gap: 0.8rem;
+    width: 100%;
+  }
+
+  nav button {
+    font-size: 1rem;
+    padding-bottom: 5px;
+    flex: 1 1 auto;      /* make buttons flexible */
+    min-width: 80px;     /* prevent buttons from getting too narrow */
+  }
+}
+
+.menu-toggle {
+  color: #fff;
+  margin-left: auto;
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  background-color: rgba(0, 0, 0, 0.95);
+  padding: 1rem;
+  animation: slideDown 0.3s ease-in-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobile-nav button {
+  text-align: left;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  color: #ddd;
+  border-bottom: 1px solid #333;
+}
+
+.mobile-nav button.active {
+  color: #00bcd4;
+  font-weight: bold;
+  border-bottom-color: #00bcd4;
+}

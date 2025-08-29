@@ -1,0 +1,23 @@
+<div class="hero-wrapper">
+  <canvas #bgCanvas class="particle-canvas"></canvas>
+
+  <!-- Left: Scrolling code -->
+  <div class="code-column left">
+    <div class="code-line" *ngFor="let line of leftCodeLines">{{ line }}</div>
+  </div>
+
+  <!-- Center: Typed animated text -->
+  <div class="center-content">
+    <h1>Hi, I'm <span class="highlight">Mohamed Mubeen</span></h1>
+    <h2>
+      <span #typedText class="typed-text"></span><span class="cursor">|</span>
+    </h2>
+  </div>
+
+  <!-- Right: Circular photo -->
+  <div class="right-content">
+    <div class="photo-circle">
+      <img src="assets/images/mohamed_mubeen_m_photo1.jpg" alt="Mubeen" />
+    </div>
+  </div>
+</div>

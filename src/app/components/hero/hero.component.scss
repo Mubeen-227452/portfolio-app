@@ -1,0 +1,150 @@
+.hero-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60vh;
+  padding: 2rem 5rem;
+  background-color: #ededed;
+  overflow: hidden;
+  color: #000000;
+  gap: 3rem;
+}
+
+/* Particle canvas behind everything */
+.particle-canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background-color: transparent;
+}
+
+/* Left code column */
+.code-column.left {
+  flex: 0 0 200px;
+  height: 300px;
+  font-family: 'Courier New', monospace;
+  font-size: 1rem;
+  color: #00ff00;
+  opacity: 0.8;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  white-space: pre-wrap;
+  pointer-events: none;
+  animation: scroll-up 4s linear infinite;
+  align-items: flex-start;
+  text-align: left;
+  padding-left: 8px;
+}
+
+/* Center typing content */
+.center-content {
+  flex: 0 0 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  z-index: 1;
+}
+
+.typed-text, .cursor {
+  font-family: monospace;
+  font-size: 1.5rem;
+  line-height: 1;
+  user-select: none;
+}
+
+.cursor {
+  animation: blink 0.8s infinite;
+  font-weight: bold;
+  color: #ffeb3b;
+}
+
+.highlight {
+  color: #ffeb3b;
+}
+
+/* Right circular photo */
+.right-content {
+  flex: 0 0 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  z-index: 1;
+}
+
+.photo-circle {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 5px solid #00ffff;
+  overflow: hidden;
+  box-shadow: 0 0 25px #00ffffaa;
+  background: black;
+}
+
+.photo-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Animations */
+@keyframes scroll-up {
+  0% { transform: translateY(100%); }
+  100% { transform: translateY(-100%); }
+}
+
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+
+
+/* ======= RESPONSIVE DESIGN ======= */
+@media (max-width: 768px) {
+  .hero-wrapper {
+    flex-direction: column;
+    padding: 1rem;
+    height: auto;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .code-column {
+    height: 200px;
+    font-size: 0.85rem;
+    overflow: auto;
+    white-space: pre-wrap;
+    width: 100%;
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .code-column.left,
+  .code-column.right {
+    display: flex;
+    justify-content: center;
+  }
+
+  .intro-text {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    padding: 0 0.5rem;
+  }
+
+  .cta-button {
+    font-size: 1rem;
+    padding: 0.6rem 1.2rem;
+  }
+}
+@media (max-width: 768px) {
+  .code-column {
+    animation: scroll-up 30s linear infinite;
+  }
+}

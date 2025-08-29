@@ -1,0 +1,114 @@
+.hero-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Equal spacing between left, center, right */
+  gap: 3rem;
+  height: 60vh;
+  padding: 2rem 1rem; /* reduced horizontal padding */
+  background-color: var(--background-color, #f0f0f0);
+  overflow: hidden;
+  color: var(--text-color, #222);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Particle canvas behind everything */
+.particle-canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background-color: transparent;
+}
+
+/* Left code column */
+.code-column.left {
+  flex: 1;
+  height: 300px;
+  font-family: 'Courier New', monospace;
+  font-size: 1rem;
+  color: var(--code-color, #006600);
+  opacity: 0.8;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  white-space: pre-wrap;
+  pointer-events: none;
+  animation: scroll-up 20s linear infinite;
+  align-items: flex-start;
+  text-align: left;
+  margin: 0;
+  padding: 0;
+}
+
+/* Center content */
+.center-content {
+  flex: 0 0 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+}
+
+/* Right photo */
+.right-content {
+  flex: 0 0 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+}
+
+.photo-circle {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 5px solid var(--photo-border-color, #008080);
+  overflow: hidden;
+  box-shadow: 0 0 25px var(--photo-shadow-color, #008080aa);
+  background: black;
+}
+
+.photo-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Animations */
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+
+@keyframes scroll-up {
+  0% { transform: translateY(100%); }
+  100% { transform: translateY(-100%); }
+}
+
+.typed-text, .cursor {
+  font-family: monospace;
+  font-size: 1.5rem;
+  line-height: 1;
+  user-select: none;
+}
+
+.cursor {
+  animation: blink 0.8s infinite;
+  font-weight: bold;
+  color: var(--primary-color, #ffeb3b);
+}
+
+.highlight {
+  color: var(--primary-color, #ffeb3b);
+}

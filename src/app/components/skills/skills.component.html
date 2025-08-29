@@ -1,0 +1,31 @@
+<section class="skills-section" id="skills">
+  <h2 class="section-title">Skills</h2>
+
+  <div class="skills-columns">
+    <!-- Left: Languages -->
+    <div class="skills-box" (click)="toggle('languages')">
+      <h3 class="skills-title">Languages</h3>
+      <div class="skills-logos" [class.expanded]="expandedSection === 'languages'">
+        <ng-container *ngFor="let lang of languages">
+          <div class="skill-item">
+            <img [src]="lang.icon" [alt]="lang.name" />
+            <span>{{ lang.name }}</span>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+
+    <!-- Right: Tools -->
+    <div class="skills-box" (click)="toggle('tools')">
+      <h3 class="skills-title">Tools</h3>
+      <div class="skills-logos" [class.expanded]="expandedSection === 'tools'">
+        <ng-container *ngFor="let tool of tools">
+          <div class="skill-item">
+            <img [src]="tool.icon" [alt]="tool.name" />
+            <span>{{ tool.name }}</span>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</section>

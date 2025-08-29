@@ -1,0 +1,39 @@
+<header class="navbar">
+  <mat-toolbar color="transparent" class="toolbar">
+    <span class="logo">Mubeen</span>
+
+    <!-- Hamburger toggle for mobile -->
+    <button
+      class="menu-toggle"
+      mat-icon-button
+      *ngIf="isMobile"
+      (click)="toggleMenu()"
+    >
+      <mat-icon>{{ menuOpen ? 'close' : 'menu' }}</mat-icon>
+    </button>
+
+    <!-- Desktop nav -->
+    <nav *ngIf="!isMobile" class="desktop-nav">
+      <button
+        mat-button
+        *ngFor="let section of sections"
+        (click)="scrollTo(section)"
+        [class.active]="activeSection === section"
+      >
+        {{ section | titlecase }}
+      </button>
+    </nav>
+  </mat-toolbar>
+
+  <!-- Mobile nav -->
+  <nav class="mobile-nav" *ngIf="isMobile && menuOpen">
+    <button
+      mat-button
+      *ngFor="let section of sections"
+      (click)="scrollTo(section); closeMenu()"
+      [class.active]="activeSection === section"
+    >
+      {{ section | titlecase }}
+    </button>
+  </nav>
+</header>

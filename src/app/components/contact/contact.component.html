@@ -1,0 +1,98 @@
+
+<section class="contact section" id="contact">
+  <h2 class="section__title">Contact me</h2>
+  <div class="contact__container container grid">
+  <!-- Left panel: contact info stacked -->
+  <div class="contact__info-panel">
+    <div class="contact__information">
+      <i class="uil uil-phone-alt contact__icon"></i>
+      <div>
+        <h3 class="contact__title">Call me</h3>
+        <span class="contact__subtitle">(+91) 8760811812</span>
+      </div>
+    </div>
+
+    <div class="contact__information">
+      <i class="uil uil-envelope contact__icon"></i>
+      <div>
+        <h3 class="contact__title">E-mail</h3>
+        <span class="contact__subtitle">mubeen.227452&#64;gmail.com</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right panel: contact form -->
+  <form
+    [formGroup]="contactForm"
+    (ngSubmit)="onSubmit()"
+    class="contact__form"
+    novalidate
+  >
+    <div class="contact__inputs">
+      <div class="contact__content">
+        <label for="name" class="contact__label">Name</label>
+        <input
+          id="name"
+          formControlName="name"
+          type="text"
+          class="contact__input"
+        />
+        <small class="error" *ngIf="contactForm.get('name')?.touched && contactForm.get('name')?.invalid">
+          Name is required (min 3 characters).
+        </small>
+      </div>
+
+      <div class="contact__content">
+        <label for="email" class="contact__label">E-mail</label>
+        <input
+          id="email"
+          formControlName="email"
+          type="email"
+          class="contact__input"
+        />
+        <small class="error" *ngIf="contactForm.get('email')?.touched && contactForm.get('email')?.invalid">
+          Please enter a valid email.
+        </small>
+      </div>
+    </div>
+
+    <div class="contact__content">
+      <label for="subject" class="contact__label">Subject</label>
+      <input
+        id="subject"
+        formControlName="subject"
+        type="text"
+        class="contact__input"
+      />
+      <small class="error" *ngIf="contactForm.get('subject')?.touched && contactForm.get('subject')?.invalid">
+        Subject is required.
+      </small>
+    </div>
+
+    <div class="contact__content">
+      <label for="description" class="contact__label">Description</label>
+      <textarea
+        id="description"
+        formControlName="description"
+        rows="7"
+        class="contact__input"
+      ></textarea>
+      <small class="error" *ngIf="contactForm.get('description')?.touched && contactForm.get('description')?.invalid">
+        Description is required (min 10 characters).
+      </small>
+    </div>
+
+    <div>
+      <button
+        type="submit"
+        class="button button--flex"
+        [disabled]="contactForm.invalid || isSubmitting"
+      >
+        Send message
+        <i class="uil uil-message button__icon"></i>
+      </button>
+    </div>
+  </form>
+</div>
+
+</section>

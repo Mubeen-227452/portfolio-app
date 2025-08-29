@@ -1,0 +1,54 @@
+
+
+<section class="qualification-section">
+  <h2 class="section__title">Qualification</h2>
+  <span class="section__subtitle">My Personal Journey</span>
+
+  <div class="tabs">
+    <button [class.active]="activeTab === 'education'" (click)="selectTab('education')">
+      <i class="uil uil-graduation-cap"></i> Education
+    </button>
+    <button [class.active]="activeTab === 'work'" (click)="selectTab('work')">
+      <i class="uil uil-briefcase-alt"></i> Work
+    </button>
+  </div>
+
+  <div
+    class="timeline-container"
+    [@listStagger]="{ value: activeTab, params: { offset: '0' } }"
+  >
+    <ng-container *ngFor="let item of getActiveData(); let i = index">
+      <!-- Left side -->
+      <div
+        class="timeline-item left"
+        *ngIf="i % 2 === 0"
+        [@listStagger]="{ value: activeTab, params: { offset: getAnimationOffset(i) } }"
+      >
+        <div class="content-card">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.subtitle }}</p>
+          <span class="date"><i class="uil uil-calendar-alt" aria-hidden="true"></i> {{ item.year }}</span>
+        </div>
+      </div>
+
+      <!-- Center timeline marker -->
+      <div class="timeline-marker" *ngIf="true">
+        <span class="dot"></span>
+        <span class="line" *ngIf="i < getActiveData().length - 1"></span>
+      </div>
+
+      <!-- Right side -->
+      <div
+        class="timeline-item right"
+        *ngIf="i % 2 !== 0"
+        [@listStagger]="{ value: activeTab, params: { offset: getAnimationOffset(i) } }"
+      >
+        <div class="content-card">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.subtitle }}</p>
+          <span class="date"><i class="uil uil-calendar-alt"></i> {{ item.year }}</span>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</section>

@@ -1,0 +1,134 @@
+.about-card {
+  position: relative;
+  overflow: hidden;
+  max-width: 900px;
+  margin: 4rem auto;
+  padding: 2rem;
+  background-color: #ededed;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+
+  animation: float 6s ease-in-out infinite;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -75%;
+    width: 50%;
+    height: 200%;
+    background: linear-gradient(
+      120deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.4) 50%,
+      transparent 100%
+    );
+    transform: rotate(25deg);
+    animation: shine 3s linear infinite;
+    pointer-events: none;
+    border-radius: 16px;
+    z-index: 2;
+  }
+
+  mat-card-title {
+    font-size: 2rem;
+    color: #3f51b5;
+  }
+
+  p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #222;
+  }
+}
+
+@keyframes shine {
+  0% {
+    left: -75%;
+  }
+  100% {
+    left: 125%;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+
+
+.about-card {
+  max-width: 800px;
+  margin: 1.5rem auto; /* less vertical space */
+  padding: 2rem;
+  background-color: #ededed; /* same as hero background */
+  border-radius: 16px;
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.1),
+    0 0 15px 3px rgba(0, 255, 255, 0.3); /* subtle cyan glow */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 24px rgba(0, 0, 0, 0.15),
+    0 0 20px 5px rgba(0, 255, 255, 0.5); /* stronger glow on hover */
+}
+
+.about-card mat-card-title {
+  font-size: 2rem;
+  color: #00cccc; /* bright cyan matching glow */
+}
+
+.about-card p {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: #222;
+}
+
+
+@media (max-width: 768px) {
+  .about-card {
+    padding: 1.2rem;
+    margin: 1rem;
+
+    mat-card-title {
+      font-size: 1.6rem;
+      text-align: center;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+      text-align: justify;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .about-card {
+    padding: 1rem;
+    margin: 0.8rem;
+
+    mat-card-title {
+      font-size: 1.4rem;
+    }
+
+    p {
+      font-size: 0.95rem;
+    }
+  }
+}
